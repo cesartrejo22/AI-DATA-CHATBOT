@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>AI Data Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+<body>
+
+    <div class="app">
+
+        <aside class="sidebar">
+
+            <div class="logo">
+
+                <h1>AI DATA</h1>
+
+                <p>
+                    Intelligent Dataset Assistant
+                </p>
+
+            </div>
+
+            <div class="upload-section">
+
+                <input
+                    type="file"
+                    id="fileInput"
+                    hidden
+                    onchange="showFileName()"
+                >
+
+                <label
+                    for="fileInput"
+                    class="custom-upload"
+                >
+
+                    <div class="upload-icon">
+                        ↑
+                    </div>
+
+                    <div class="upload-content">
+
+                        <h3>
+                            Select Dataset
+                        </h3>
+
+                        <span id="fileName">
+                            CSV, Excel, PDF o Word
+                        </span>
+
+                    </div>
+
+                    <div
+                        id="fileLoader"
+                        class="loader"
+                    ></div>
+
+                </label>
+
+                <button
+                    class="upload-btn"
+                    onclick="uploadFile()"
+                >
+                    Upload Dataset
+                </button>
+
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <div class="topbar">
+
+                <div>
+
+                    <h2>
+                        AI Data Chat
+                    </h2>
+
+                    <p>
+                        Ask questions about your data naturally
+                    </p>
+
+                </div>
+
+                <div class="status">
+
+                    <div class="status-dot"></div>
+
+                    <span>
+                        AI Connected
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="chart-section" id="chartSection">
+
+                <div class="chart-header">
+
+                    <h3 id="chartTitle">
+                        Visualización automática
+                    </h3>
+
+                    <p>
+                        La gráfica aparecerá automáticamente al subir un archivo compatible.
+                    </p>
+
+                </div>
+
+                <canvas id="chartCanvas"></canvas>
+
+            </div>
+
+            <div
+                id="chat"
+                class="chat-container"
+            ></div>
+
+            <div class="input-container">
+
+                <input
+                    type="text"
+                    id="message"
+                    placeholder="Ask something about your dataset..."
+                >
+
+                <button onclick="sendMessage()">
+
+                    Send
+
+                </button>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+
+</body>
+
+</html>
