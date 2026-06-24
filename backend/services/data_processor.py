@@ -11,11 +11,15 @@ from docx import Document
 from backend.services.ml_analyzer import hacer_prediccion, hacer_clustering
 
 
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
 client = OpenAI(
     base_url="https://openrouter.ai/api/v1",
-    api_key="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"
+    api_key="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"
 )
-
 
 def quitar_acentos(texto):
     texto = str(texto).lower()
